@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خَيْط KHAYT — منصة إدارة الحوادث الرقمية وشبكة الاعتماديات</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">~</span>
+        <div>
+          <span class="brand-title">خَيْط <small>KHAYT</small></span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="dashboard.html">لوحة الحوادث</a>
+        <a href="report.html">التقرير النهائي</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">نظام استجابة وتحليل حوادث الأمن السيبراني</span>
+          <h1>تتبّع خيوط الاختراق واحتواء المخاطر في <span>منصة واحدة</span></h1>
+          <p class="hero-desc">
+            تساعدك منصة <strong>خَيْط (KHAYT)</strong> على توثيق الحوادث الرقمية، فحص الحسابات والآثار تلقائياً،
+            رسم شبكة الاعتماديات بين الحسابات والأجهزة، وتوليد خطة معالجة ذكية لتقليل الخطر المتبقي.
+          </p>
+          <div class="hero-actions">
+            <a href="dashboard.html" class="btn btn-primary btn-lg">ابدأ إدارة الحوادث الآن</a>
+            <a href="report.html" class="btn btn-secondary btn-lg">استعراض نموذج التقرير</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="preview-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="preview-title">محرك تحليل الاعتماديات المباشر</span>
+          </div>
+          <div class="preview-body">
+            <div class="stat-row">
+              <div class="stat-box">
+                <strong id="landingIncidentsCount">1</strong>
+                <span>حادثة مسجلة</span>
+              </div>
+              <div class="stat-box">
+                <strong id="landingArtifactsCount">4</strong>
+                <span>آثار مفحوصة</span>
+              </div>
+              <div class="stat-box">
+                <strong id="landingRiskScore">78%</strong>
+                <span>مؤشر الخطر</span>
+              </div>
+            </div>
+            <div class="mini-diagram">
+              <div class="node node-red">البريد الأساسي (مخترق)</div>
+              <div class="connector">── بريد استرداد ──</div>
+              <div class="node node-yellow">حساب المنصة (مشتبه به)</div>
+              <div class="connector">── تسجيل دخول ──</div>
+              <div class="node node-green">الجهاز الشخصي (سليم)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>لماذا منصة خَيْط (KHAYT)؟</h2>
+          <p>مصممة لتبسيط تحليل الحوادث الرقمية وتوثيق خطوات الاستجابة بشكل عملي ومنظم</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>الفحص التلقائي للآثار</h3>
+            <p>تقييم صيغة الحسابات والبريد الإلكتروني، فحص جاهزية المصادقة الثنائية (2FA)، وإنهاء الجلسات النشطة لتحديد مستوى الخطورة الفعلي.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🕸️</div>
+            <h3>خريطة الاعتماديات التفاعلية</h3>
+            <p>تمثيل بصري يربط الحسابات والأجهزة ورموز الجلسات (Edges) لكشف مسار انتشار الاختراق مع دعم التكبير والتصغير.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>محرك القواعد والتقارير</h3>
+            <p>توليد إجراءات وقائية مخصصة لكل أثر مع احتساب نسبة الإنجاز والخطر المتبقي، وتصدير تقرير نهائي بصيغة JSON أو PDF.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow">
+      <div class="container">
+        <div class="section-head">
+          <h2>آلية العمل في 3 خطوات</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h4>تسجيل الحادثة والآثار</h4>
+            <p>أدخل تفاصيل الحادثة والحسابات أو الأجهزة المرتبطة بها مع منع التكرار تلقائياً.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h4>الفحص وربط الخيوط</h4>
+            <p>يفحص النظام كل أثر ويحدّد لونه في الخريطة، ثم تربط العلاقات بين العناصر.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h4>المعالجة وتصدير التقرير</h4>
+            <p>نفّذ التوصيات الوقائية، راقب انخفاض الخطر، وصدّر التقرير النهائي للمراجعة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>منصة خَيْط (KHAYT) لإدارة الحوادث الرقمية — مشروع تطوير الويب</p>
+      <a href="dashboard.html">الانتقال إلى لوحة التحكم ←</a>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/inspector.js"></script>
+  <script>
+    (function () {
+      const incidents = KhaytStorage.getIncidents();
+      const active = KhaytStorage.getActiveIncident();
+      document.getElementById("landingIncidentsCount").textContent = incidents.length;
+      if (active) {
+        const evalRes = KhaytInspector.evaluateIncident(active);
+        document.getElementById("landingArtifactsCount").textContent = (active.artifacts || []).length;
+        document.getElementById("landingRiskScore").textContent = evalRes.riskScore + "%";
+      }
+    })();
+  </script>
+</body>
+</html>

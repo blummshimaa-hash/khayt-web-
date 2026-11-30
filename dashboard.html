@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الحوادث — خَيْط KHAYT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">~</span>
+        <div>
+          <span class="brand-title">خَيْط <small>KHAYT</small></span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="dashboard.html" class="active">لوحة الحوادث</a>
+        <a href="report.html">التقرير النهائي</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="openNewIncidentModal" class="btn btn-primary btn-sm" type="button">+ حادثة جديدة</button>
+        <button id="resetDemoBtn" class="btn btn-secondary btn-sm" type="button">استعادة بيانات تجريبية</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="panel-header">
+        <h2>سجل الحوادث الرقمية</h2>
+        <span id="incidentCountBadge" class="badge">0</span>
+      </div>
+      <div id="incidentsList" class="incidents-list"></div>
+    </aside>
+
+    <section class="workspace">
+      <div id="emptyState" class="empty-state hidden">
+        <h3>لا توجد حادثة محددة حالياً</h3>
+        <p>أنشئ حادثة جديدة للبدء في تحليل الآثار الرقمية.</p>
+      </div>
+
+      <div id="incidentDetail" class="incident-detail">
+        <div class="incident-hero card">
+          <div class="hero-info">
+            <div class="hero-tags">
+              <span id="incSeverity" class="pill pill-high">HIGH</span>
+              <span id="incStatus" class="pill pill-open">open</span>
+              <span id="incDate" class="muted"></span>
+            </div>
+            <h2 id="incTitle"></h2>
+            <p id="incDescription" class="muted"></p>
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>نسبة إنجاز الإجراءات الوقائية</span>
+                <strong id="remediationProgressText">0 / 0</strong>
+              </div>
+              <div class="progress-track">
+                <div id="remediationProgressBar" class="progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div id="riskCard" class="risk-box risk-high">
+              <div id="riskScoreValue" class="risk-value">0%</div>
+              <div class="risk-label">مؤشر الخطر المتبقي</div>
+            </div>
+            <div class="hero-btns">
+              <a href="report.html" class="btn btn-primary btn-sm">فتح التقرير النهائي</a>
+              <button id="deleteIncidentBtn" class="btn btn-secondary btn-sm" type="button">حذف الحادثة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card graph-card">
+          <div class="card-header-row">
+            <div>
+              <h3>الخريطة البصرية لترابط الآثار (Dependency Graph)</h3>
+              <p class="muted small">تتلوّن العقد تلقائياً حسب نتيجة الفحص الآلي وتنتشر المخاطر عبر الروابط</p>
+            </div>
+            <div class="graph-controls">
+              <button id="zoomInBtn" class="btn btn-sm btn-secondary" type="button" title="تكبير">+</button>
+              <button id="zoomOutBtn" class="btn btn-sm btn-secondary" type="button" title="تصغير">-</button>
+              <button id="resetZoomBtn" class="btn btn-sm btn-secondary" type="button" title="إعادة التوسيط">توسيط</button>
+            </div>
+          </div>
+          <div class="graph-legend">
+            <span><i class="dot dot-compromised"></i> مخترق (Compromised)</span>
+            <span><i class="dot dot-suspected"></i> مشتبه به (Suspected)</span>
+            <span><i class="dot dot-clean"></i> سليم (Clean)</span>
+          </div>
+          <div id="graphContainer" class="graph-container">
+            <svg id="dependencySvg" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <div class="card">
+            <h3>ربط خيط اعتمادية (Edge)</h3>
+            <form id="addEdgeForm" class="stack-form">
+              <label>المصدر (Source)
+                <select id="edgeSource" required></select>
+              </label>
+              <label>الهدف (Target)
+                <select id="edgeTarget" required></select>
+              </label>
+              <label>نوع العلاقة
+                <select id="edgeRelation">
+                  <option value="logged_in_from">تم تسجيل الدخول منه (Logged in from)</option>
+                  <option value="recovery_email">بريد استرداد لـ (Recovery Email)</option>
+                  <option value="linked_to">مرتبط بـ (Linked Account)</option>
+                  <option value="session_token_for">رمز جلسة لـ (Session Token)</option>
+                </select>
+              </label>
+              <button id="addEdgeSubmitBtn" class="btn btn-primary" type="submit">+ ربط الخيط</button>
+            </form>
+
+            <div class="sub-list-wrap">
+              <h4>الروابط المضافة</h4>
+              <div id="edgesList" class="mini-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>الآثار الرقمية (Artifacts)</h3>
+            <form id="addArtifactForm" class="stack-form">
+              <select id="artifactType">
+                <option value="email">بريد إلكتروني (Email)</option>
+                <option value="account">حساب منصة / خدمة (Account)</option>
+                <option value="device">جهاز (Device)</option>
+                <option value="token">رمز جلسة / مفتاح (Token)</option>
+              </select>
+              <input id="artifactIdentifier" type="text" placeholder="المعرّف (مثل: user@mail.com أو Galaxy Tab)" required />
+              <select id="artifactStatus">
+                <option value="compromised">بلاغ: مخترق (Compromised)</option>
+                <option value="suspected">بلاغ: مشتبه به (Suspected)</option>
+                <option value="clean">بلاغ: سليم (Clean)</option>
+              </select>
+              <div class="checks-row">
+                <label><input id="has2fa" type="checkbox" /> 2FA مفعل</label>
+                <label><input id="passwordChanged" type="checkbox" /> تم تغيير كلمة المرور</label>
+                <label><input id="sessionsRevoked" type="checkbox" /> أُنهيت الجلسات</label>
+              </div>
+              <input id="artifactNotes" type="text" placeholder="ملاحظات أو اسم دليل مرفق (اختياري)" />
+              <button id="addArtifactSubmitBtn" class="btn btn-primary" type="submit">+ إضافة وفحص الأثر</button>
+            </form>
+
+            <div id="artifactsList" class="artifacts-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>الإجراءات الوقائية المولّدة تلقائياً (Rule Engine)</h3>
+              <p class="muted small">اضغطي لتوثيق إتمام خطوة الحماية بعد تنفيذها على الحساب الحقيقي</p>
+            </div>
+            <button id="toggleHideCompletedBtn" class="btn btn-sm btn-secondary" type="button">إخفاء المنفّذ</button>
+          </div>
+          <div id="actionsList" class="actions-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="newIncidentModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>إنشاء حادثة رقمية جديدة</h3>
+        <button id="closeModalBtn" class="btn btn-sm btn-secondary" type="button">✕</button>
+      </div>
+      <form id="newIncidentForm" class="stack-form">
+        <label>عنوان الحادثة
+          <input id="incTitleInput" type="text" placeholder="مثال: اشتباه اختراق بريد إلكتروني وحساب مرتبط" required />
+        </label>
+        <label>الوصف
+          <textarea id="incDescInput" rows="3" placeholder="تفاصيل أولية للحادثة..."></textarea>
+        </label>
+        <div class="grid-two">
+          <label>الخطورة الأولية
+            <select id="incSeverityInput">
+              <option value="critical">Critical</option>
+              <option value="high" selected>High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <label>الحالة
+            <select id="incStatusInput">
+              <option value="open" selected>Open</option>
+              <option value="investigating">Investigating</option>
+              <option value="contained">Contained</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn btn-primary" type="submit">حفظ الحادثة</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

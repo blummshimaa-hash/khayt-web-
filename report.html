@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التقرير النهائي — خَيْط KHAYT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">~</span>
+        <div>
+          <span class="brand-title">خَيْط <small>KHAYT</small></span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="dashboard.html">لوحة الحوادث</a>
+        <a href="report.html" class="active">التقرير النهائي</a>
+      </nav>
+      <div class="nav-actions">
+        <select id="reportIncidentSelect" class="select-compact"></select>
+        <button id="printReportBtn" class="btn btn-secondary btn-sm" type="button">طباعة / حفظ PDF</button>
+        <button id="downloadJsonBtn" class="btn btn-primary btn-sm" type="button">تصدير JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container report-page">
+    <div id="reportContainer" class="card report-sheet"></div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
